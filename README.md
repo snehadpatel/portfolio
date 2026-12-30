@@ -42,7 +42,7 @@ The portfolio showcases verified AI, edge computing, and full-stack software sys
     *   AST symbol extraction for context-grounded completions and refactor suggestions.
 
 ### 2. ♻️ NeuraBin / GreenSort — Edge-AI Municipal Waste Sorter
-*   **Honor**: Top 6 Finalist / 160 Teams @ SustainX 2026 National Competition & Published Research Paper.
+*   **Honor**: Top 6 Finalist / 160 Teams @ SustainX 2026 National Competition & Presented Research Paper.
 *   **Role**: Hardware & Embedded AI Lead, Co-author.
 *   **Tech Stack**: `YOLOv8`, `Raspberry Pi 4 Model B (4GB)`, `Arduino Uno`, `MG996R Servo`, `OpenCV`, `Python`, `C++`.
 *   **Key Results**:

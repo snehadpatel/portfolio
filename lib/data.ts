@@ -15,7 +15,7 @@ export interface PublicationDetails {
     authors: string[];
     conference?: string;
     venue?: string;
-    status: "Published" | "Presented / Accepted" | "Under Review" | "Ongoing Research";
+    status: "Published" | "Presented" | "Accepted" | "Under Review" | "Ongoing Research";
     abstract: string;
     paperUrl?: string;
 }
@@ -27,7 +27,7 @@ export interface ResearchItem {
     guide?: string;
     area: string;
     venue: string;
-    status: "Published" | "Presented / Accepted" | "Under Review" | "Ongoing Research";
+    status: "Published" | "Presented" | "Accepted" | "Under Review" | "Ongoing Research";
     abstract: string;
     paperUrl?: string;
     readUrl?: string;
@@ -390,7 +390,7 @@ export const DATA: DataType = {
                 authors: ["Hetvi Sheth", "Parisha Parmar", "Sneha Patel"],
                 conference: "SustainX 2026",
                 venue: "SustainX 2026 (Navrachana University)",
-                status: "Presented / Accepted",
+                status: "Presented",
                 abstract:
                     "Municipal solid waste (MSW) generation is projected to reach 3.4 billion tonnes annually by 2050, with Indian cities disproportionately affected due to rapid urbanization. Existing smart bins focus almost exclusively on fill-level monitoring, leaving waste classification, weight-based density anomaly detection, and hazardous gas monitoring largely unaddressed. This paper presents GreenSort, a prototype Smart Waste Management System (SWMS) for municipal deployment. A multi-sensor Arduino Uno feeds data to a Raspberry Pi running a custom-trained ResNet classifier fine-tuned via transfer learning on a four-class dataset, achieving 90 mAP at 1.7s edge inference latency. Sensor telemetry and classification outputs transmit via MQTT to a Supabase backend, powering dynamic route optimization. Total prototype cost: ~₹5,000.",
                 paperUrl: "/assets/GreenSort_ResearchPaper_SustainX2026.docx",
@@ -630,7 +630,7 @@ export const DATA: DataType = {
             guide: "Prof. Gaurav Kumar Gaharwar, Assistant Professor, CSE, Navrachana University",
             area: "IoT & Deep Learning / Edge AI for Smart Cities",
             venue: "SustainX 2026 (Navrachana University)",
-            status: "Presented / Accepted",
+            status: "Presented",
             abstract:
                 "Municipal solid waste (MSW) generation is projected to reach 3.4 billion tonnes annually by 2050. Existing smart bin deployments focus almost exclusively on fill-level monitoring, leaving waste classification, weight-based density anomaly detection, and hazardous gas monitoring largely unaddressed. GreenSort is a prototype Smart Waste Management System (SWMS) designed for municipal deployment. An Arduino Uno multi-sensor array feeds a Raspberry Pi running a custom-trained ResNet classifier fine-tuned via transfer learning, achieving 90 mAP at 1.7s edge inference latency on CPU. Telemetry and classification tags stream via MQTT to a Supabase cloud database, driving dynamic route optimization and citizen overflow reporting. Total prototype cost: approximately ₹5,000.",
             paperUrl: "/assets/GreenSort_ResearchPaper_SustainX2026.docx",

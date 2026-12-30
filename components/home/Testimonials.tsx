@@ -23,7 +23,7 @@ const testimonials: Testimonial[] = [
         quote: "The NeuraBin edge waste sorting prototype demonstrated impressive engineering practicality, achieving 90 mAP across 4 streams with a 1.7s cycle time within a ₹5,000 hardware budget.",
         name: "SustainX 2026 Technical Panel",
         role: "National Competition & Research Track",
-        context: "NeuraBin / GreenSort — Top 6 Finalist & Published Paper",
+        context: "NeuraBin / GreenSort — Top 6 Finalist & Presented Paper",
     },
     {
         quote: "Her graph database integration mapped sentiment patterns our standard NLP pipeline couldn't detect. The Neo4j context pathways added a new dimension to our risk assessment.",
