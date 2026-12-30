@@ -53,7 +53,7 @@ export default function ProjectCard({
         const rotateX = ((centerY - y) / centerY) * 3;
         const rotateY = ((x - centerX) / centerX) * 3;
 
-        setTiltStyle(`rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`);
+        setTiltStyle(`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`);
     };
 
     const handleMouseLeave = () => {
@@ -61,7 +61,7 @@ export default function ProjectCard({
         if (!card) return;
         card.style.setProperty("--mouse-x", `-999px`);
         card.style.setProperty("--mouse-y", `-999px`);
-        setTiltStyle("rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)");
+        setTiltStyle("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)");
     };
 
     return (
@@ -69,20 +69,19 @@ export default function ProjectCard({
             ref={cardRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="perspective-1000 spotlight-border-container transition-all duration-300 h-full flex flex-col"
-            style={{
-                transformStyle: "preserve-3d",
-            }}
+            className="spotlight-border-container transition-all duration-300 h-full flex flex-col"
         >
             <div
-                className="spotlight-border-content flex-1 flex flex-col"
+                className="spotlight-border-content flex-1 flex flex-col relative z-10"
                 style={{
                     transform: tiltStyle,
                     transition: "transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s ease",
-                    transformStyle: "preserve-3d",
                 }}
             >
-                <div className="group rounded-2xl overflow-hidden bg-white/80 dark:bg-slate-900/80 hover:bg-white dark:hover:bg-slate-900 border border-slate-200/60 dark:border-slate-800 hover:shadow-lg transition-all duration-300 flex-1 flex flex-col justify-between">
+                <div
+                    onClick={() => onOpenDrawer?.(id)}
+                    className="group cursor-pointer rounded-2xl overflow-hidden bg-white/80 dark:bg-slate-900/80 hover:bg-white dark:hover:bg-slate-900 border border-slate-200/60 dark:border-slate-800 hover:shadow-lg transition-all duration-300 flex-1 flex flex-col justify-between"
+                >
                     <div>
                         {/* Image Header */}
                         <div className="relative h-48 w-full overflow-hidden bg-slate-900 border-b border-slate-100 dark:border-slate-800">
@@ -122,8 +121,12 @@ export default function ProjectCard({
                                     {title}
                                 </h3>
                                 <button
-                                    onClick={() => onOpenDrawer?.(id)}
-                                    className="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0"
+                                    type="button"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onOpenDrawer?.(id);
+                                    }}
+                                    className="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0 cursor-pointer"
                                     aria-label={`Open details for ${title}`}
                                 >
                                     <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -166,8 +169,12 @@ export default function ProjectCard({
                     {/* Footer Actions */}
                     <div className="px-6 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
                         <button
-                            onClick={() => onOpenDrawer?.(id)}
-                            className="font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenDrawer?.(id);
+                            }}
+                            className="font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
                         >
                             <span>Case Study</span>
                             <ArrowUpRight className="w-3 h-3" />
@@ -179,6 +186,7 @@ export default function ProjectCard({
                                     href={github}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
                                     className="p-1.5 rounded-full text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                                     aria-label="GitHub Repository"
                                 >
@@ -190,6 +198,7 @@ export default function ProjectCard({
                                     href={link}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
                                     className="p-1.5 rounded-full text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                                     aria-label="Live Demo"
                                 >
